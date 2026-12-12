@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: synology-prowlarr
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: synology-iscsi-storage
+  volumeName: pvc-03b3edba-b657-4031-9090-ca33d3e6e9bd
+  resources:
+    requests:
+      storage: 10Gi

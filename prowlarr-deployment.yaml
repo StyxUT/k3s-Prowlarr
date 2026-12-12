@@ -16,19 +16,24 @@ spec:
       labels:
         app: prowlarr
     spec:
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-            - matchExpressions:
-              - key: egress.network/internet
-                operator: In
-                values:
-                - 'true'
+      nodeSelector:
+        iSCSI: 'true'
+        egress.network/internet: 'true'
+        kubernetes.io/hostname: k3s-worker-02
+      imagePullSecrets:
+      - name: image-registry-credentials
       containers:
       - name: prowlarr
         imagePullPolicy: IfNotPresent
-        image: linuxserver/prowlarr:latest
+        # LinuxServer stable 2.7.0.5723-ls168, promoted from docker.io/linuxserver/prowlarr.
+        image: 192.168.50.222:32050/linuxserver/prowlarr:20261111T164847Z-2ed19c@sha256:6660787a99b2e58203539583663c973b48979fc00ff2cb78dc0ea17429e1f6ef
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 256Mi
         startupProbe:
           httpGet:
             path: /ping
@@ -62,25 +67,22 @@ spec:
           protocol: TCP
         env:
         - name: TZ
-          value: America/Denver
+          value: Etc/UTC
         - name: PUID
-          value: '666'
-        - name: GUID
-          value: '321'
+          value: '1000'
+        - name: PGID
+          value: '1000'
         volumeMounts:
-        - name: k8s-pv02
+        - name: config
           mountPath: /config
           subPath: prowlarr/config
-      tolerations:
-      - key: vpn
-        operator: Equal
-        value: required
-        effect: NoSchedule
-      - key: dedicated
-        operator: Equal
-        value: internet-egress
-        effect: NoSchedule
+        - name: backups
+          mountPath: /config/Backups
+          subPath: prowlarr/config/Backups
       volumes:
-      - name: k8s-pv02
+      - name: config
+        persistentVolumeClaim:
+          claimName: synology-prowlarr
+      - name: backups
         persistentVolumeClaim:
           claimName: synology-k8s-pv02
