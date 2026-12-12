@@ -25,8 +25,8 @@ spec:
       containers:
       - name: prowlarr
         imagePullPolicy: IfNotPresent
-        # LinuxServer stable 2.7.0.5723-ls168, promoted from docker.io/linuxserver/prowlarr.
-        image: 192.168.50.222:32050/linuxserver/prowlarr:20261111T164847Z-2ed19c@sha256:6660787a99b2e58203539583663c973b48979fc00ff2cb78dc0ea17429e1f6ef
+        # LinuxServer stable 3.1.0 (3.1.0.5799-ls172), promoted from docker.io/linuxserver/prowlarr.
+        image: 192.168.50.222:32050/linuxserver/prowlarr:3.1.0-20261212T204000Z-prw1@sha256:425932f2e287921add8ce5378730de5120e4375f697006d948f1cd6abc209f67
         resources:
           limits:
             cpu: '1'
